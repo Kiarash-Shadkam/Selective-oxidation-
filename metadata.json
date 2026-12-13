@@ -1,0 +1,6 @@
+{
+  "name": "SiOx-PINN Workbench",
+  "description": "Physics-Informed Neural Network (PyTorch) simulator and literature validation workbench for selective laser oxidation of silicon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

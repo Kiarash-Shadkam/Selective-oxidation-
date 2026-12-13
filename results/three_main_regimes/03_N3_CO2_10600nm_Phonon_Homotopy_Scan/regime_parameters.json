@@ -1,0 +1,95 @@
+{
+  "code": "N3",
+  "titleEn": "N3 Infrared: 10.6um CO2 Phonon-Assisted Scan with Energy-Conserving PINN Homotopy",
+  "titleFa": "رژیم N3: اسکن فروسرخ CO₂ (۱۰٫۶µm) با بازخورد فونونی Si–O–Si و هموتوپی PINN",
+  "innovationsTags": [
+    "Drude Free-Carrier Plasma R(T)",
+    "Si–O–Si 10.6µm Phonon Wing α_ox",
+    "Energy-Conserving IR Homotopy (Epoch 53+ Pure PDE)",
+    "Cleanroom H2O (0.06 atm) + 2-Pass Scan 0.04 mm/s"
+  ],
+  "simulationConfig": {
+    "id": "novel_n3_co2_phonon_homotopy_scan",
+    "label": "N3 CO2 10.6um Phonon + Homotopy Scan",
+    "powerW": 3.55,
+    "spotRadiusUm": 58,
+    "wavelengthNm": 10600,
+    "exposureS": 0.75,
+    "tSubK": 923.15,
+    "pO2Atm": 1,
+    "pH2OAtm": 0.06,
+    "orientation": "100",
+    "xNativeNm": 1.5,
+    "rMaxUm": 240,
+    "zMaxUm": 240,
+    "hConv": 20,
+    "enableMassoud": true,
+    "enablePhotonic": false,
+    "pulseMode": "cw",
+    "pulseDurationNs": 25,
+    "pulseRepKhz": 50,
+    "enableOxidePhononAbs": true,
+    "enableEnthalpyMelt": true
+  },
+  "scanConfig": {
+    "pathType": "line",
+    "scanSpeedMmPerS": 0.04,
+    "originXUm": 0,
+    "originYUm": 0,
+    "pathLengthUm": 150,
+    "hatchPitchUm": 64,
+    "rasterLines": 3,
+    "passes": 2,
+    "customWaypoints": [
+      {
+        "xUm": -110,
+        "yUm": -50
+      },
+      {
+        "xUm": 20,
+        "yUm": -50
+      },
+      {
+        "xUm": 20,
+        "yUm": 60
+      },
+      {
+        "xUm": 120,
+        "yUm": 60
+      }
+    ]
+  },
+  "kinematics": {
+    "singlePassLengthUm": 150,
+    "totalPathLengthUm": 300,
+    "effectiveSpeedMmPerS": 0.05,
+    "effectiveDwellMs": 2320,
+    "totalScanDurationS": 6,
+    "pecletNumber": 0.0001562849235156465,
+    "waypointsUm": [
+      {
+        "xUm": -75,
+        "yUm": 0
+      },
+      {
+        "xUm": 75,
+        "yUm": 0
+      }
+    ]
+  },
+  "keyMetrics": {
+    "peakPdeTempK": 1632.72,
+    "peakPinnTempK": 1320.91,
+    "meltMarginK": 54.28,
+    "peakPdeOxideNm": 2.8769,
+    "peakPinnOxideNm": 1.5598,
+    "trackMeanOxideNm": 1.6117,
+    "trackUniformityPct": 98.61,
+    "trackWidthFwhmUm": 37.4,
+    "selectivityRatio": 13769.15,
+    "maxThermoelasticStressGpa": 0.129,
+    "pinnFinalRelL2TempPct": 4.61,
+    "pinnPeakOxideErrPct": 45.78,
+    "thermalIncubationLagMs": 31.25
+  }
+}

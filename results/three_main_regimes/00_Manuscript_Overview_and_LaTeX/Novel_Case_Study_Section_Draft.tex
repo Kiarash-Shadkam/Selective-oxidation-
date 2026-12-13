@@ -1,0 +1,61 @@
+%!TEX TS-program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{xepersian}
+\settextfont{XB Niloofar}
+\setlatintextfont{Latin Modern Roman}
+
+\title{\textbf{طراحی رژیم‌های کاری نوآورانه و مطالعه موردی مجزا از مقالات برای بخش نتایج مقاله (SiOx-PINN)}}
+\author{SiOx-PINN Workbench}
+\date{2026-12-13}
+
+\begin{document}
+\maketitle
+
+\section{انگیزه طراحی رژیم‌های کاری نوین (فراتر از بازتولید مقالات پیشین)}
+پس از اعتبارسنجی حل‌گر روی ۶ مقاله مرجع، برای نمایش توانمندی پیش‌بینی، بهینه‌سازی پنجره فرآیند بدون ذوب و دقت \lr{PINN} در یک مطالعه موردی جدید، سه رژیم کاری مجزا (\lr{N1, N2, N3}) با بهره‌گیری هم‌زمان از تمام نوآوری‌های مدل طراحی و به‌طور کامل بدون داده‌سازی شبیه‌سازی شدند.
+
+\section{رژیم شاخص \lr{N1}: اسکن دو‌عبوری پالسی \lr{UV 355 nm} در کلین‌روم روی \lr{TOPCon}}
+در رژیم \lr{N1} (توان \lr{3.15 W}، شعاع \lr{24 $\mu$m}، پالس \lr{25 ns @ 80 kHz}، رطوبت کلین‌روم \lr{$p_{\text{H}_2\text{O}} = 0.03$ atm} و حرکت دو‌عبوری با سرعت \lr{4.0 mm/s})، بیشینه دمای سطح \lr{1168.8 K} با حاشیه ایمنی ذوب \lr{518 K} و تنش حرارتی حداکثر \lr{0.19 GPa} ثبت شد. شبکه عصبی کیرشهف \lr{PINN} دمای سه‌بعدی-مقطعی را با خطای نسبی \lr{L$_2$ = 3.11\%} بازتولید کرد و حرکت خطی پرتو ضخامت میانگین نوار اکسید را به \lr{8.61 nm} با یکنواختی \lr{99.6\%} و پهنای خط \lr{FWHM = 27.0\,$\mu$m} رساند.
+
+\section{توپولوژی گوشه ۹۰ درجه (\lr{N2}) و رژیم هموتوپی فروسرخ (\lr{N3})}
+در رژیم \lr{N2} (\lr{514 nm}، مسیر \lr{L-bend} دو‌عبوری در \lr{0.85 mm/s})، اثر تجمع گرمایی در زانویی ۹۰ درجه زیر نقطه ذوب کنترل شد (حاشیه ذوب \lr{60 K}، یکنواختی \lr{90.5\%}، خطای \lr{PINN L$_2$ = 2.77\%}). در رژیم \lr{N3} (\lr{10.6 $\mu$m CO$_2$}) با فعال‌سازی بازخورد فونونی \lr{Si--O--Si} و ادامه هموتوپی اپتیکی (بازگشت به \lr{PDE} خالص از اپوک ۵۳ به بعد)، \lr{PINN} از شاخه سرد گریخت و خط اکسید به ضخامت میانگین \lr{1.61 nm} با خطای \lr{L$_2$ = 4.61\%} در سرعت \lr{0.04 mm/s} تشکیل داد.
+
+\section{جداول آماده درج در مقاله}
+\begin{table*}[t]
+\centering
+\caption{Novel integrated operating regimes designed beyond literature benchmarks using the full SiOx-PINN framework.}
+\label{tab:novel_regimes}
+\scriptsize
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Code & Laser & Scan Config & $T_{\max}$ (K) & Melt Margin (K) & PDE Peak (nm) & PINN Peak (nm) & PINN $L_2$ & Track Mean (Unif.) & FWHM ($\mu$m) & $\sigma_{\text{th}}$ (GPa) \\
+\midrule
+  N1 & 355 nm (line, 2$\times$) & 1169 & 518 & 7.63 & 7.76 & 3.11\% & 8.61 (99.6\%) & 27.0 & 0.19 \\
+  N2 & 514 nm (l_bend, 2$\times$) & 1627 & 60 & 9.53 & 6.68 & 2.77\% & 3.64 (90.5\%) & 16.8 & 0.21 \\
+  N3 & 10600 nm (line, 2$\times$) & 1633 & 54 & 2.88 & 1.56 & 4.61\% & 1.61 (98.6\%) & 37.4 & 0.13 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Quantitative ablation study on Regime N1 isolating each physics and adaptive-PINN innovation without empirical tuning.}
+\label{tab:novel_ablation}
+\scriptsize
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Stage & Model Configuration & PDE Peak (nm) & PINN Peak (nm) & PINN $L_2$ Err. & Track Mean (nm) & Uniformity \\
+\midrule
+  A0 & Baseline: Dry CW + Spot + Uniform PINN & 1.22 & 1.26 & 3.23\% & 1.22 & 100.0\% \\
+  A1 & + Duhamel-Jensen ns Pulse Integrator & 5.83 & 5.95 & 3.23\% & 5.83 & 100.0\% \\
+  A2 & + Cleanroom Parallel H2O Channel & 8.84 & 9.05 & 3.23\% & 8.85 & 100.0\% \\
+  A3 & + Adaptive Kirchhoff PINN (Causal+LRA+SA) & 8.84 & 9.05 & 3.11\% & 8.85 & 100.0\% \\
+  A4 & Full Unified N1 (+ 2-Pass Scan + Melt/Stress) & 7.63 & 7.76 & 3.11\% & 8.61 & 99.6\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\end{document}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 395" width="980" height="395" style="background:#ffffff;font-family:Arial,Helvetica,sans-serif">
+    <text x="490" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">N1 Flagship: UV 355nm ns-Pulsed + Cleanroom H2O + Multi-Pass Line Scan on TOPCon</text>
+    <text x="490" y="38" text-anchor="middle" font-size="10.5" fill="#475569">Peak PDE: 7.63 nm @ 1169 K | PINN L2 Temp Err: 3.11% | Melt Margin: 518 K | Max Stress: 0.19 GPa</text>
+
+    <rect x="60" y="56" width="395" height="270" fill="#f8fafc" stroke="#cbd5e1"/>
+    <line x1="60" y1="56.0" x2="455" y2="56.0" stroke="#e2e8f0" stroke-width="1"/>
+              <text x="54" y="59.0" text-anchor="end" font-size="9.5" fill="#0e7490">8.69</text>
+              <text x="461" y="59.0" text-anchor="start" font-size="9.5" fill="#b45309">1227</text><line x1="60" y1="123.5" x2="455" y2="123.5" stroke="#e2e8f0" stroke-width="1"/>
+              <text x="54" y="126.5" text-anchor="end" font-size="9.5" fill="#0e7490">6.82</text>
+              <text x="461" y="126.5" text-anchor="start" font-size="9.5" fill="#b45309">1064</text><line x1="60" y1="191.0" x2="455" y2="191.0" stroke="#e2e8f0" stroke-width="1"/>
+              <text x="54" y="194.0" text-anchor="end" font-size="9.5" fill="#0e7490">4.95</text>
+              <text x="461" y="194.0" text-anchor="start" font-size="9.5" fill="#b45309">900</text><line x1="60" y1="258.5" x2="455" y2="258.5" stroke="#e2e8f0" stroke-width="1"/>
+              <text x="54" y="261.5" text-anchor="end" font-size="9.5" fill="#0e7490">3.07</text>
+              <text x="461" y="261.5" text-anchor="start" font-size="9.5" fill="#b45309">737</text><line x1="60" y1="326.0" x2="455" y2="326.0" stroke="#e2e8f0" stroke-width="1"/>
+              <text x="54" y="329.0" text-anchor="end" font-size="9.5" fill="#0e7490">1.20</text>
+              <text x="461" y="329.0" text-anchor="start" font-size="9.5" fill="#b45309">573</text>
+    <path d="M 60.0 94.4 L 71.3 108.6 L 82.6 145.8 L 93.9 193.5 L 105.1 239.7 L 116.4 289.2 L 127.7 326.0 L 139.0 326.0 L 150.3 326.0 L 161.6 326.0 L 172.9 326.0 L 184.1 326.0 L 195.4 326.0 L 206.7 326.0 L 218.0 326.0 L 229.3 326.0 L 240.6 326.0 L 251.9 326.0 L 263.1 326.0 L 274.4 326.0 L 285.7 326.0 L 297.0 326.0 L 308.3 326.0 L 319.6 326.0 L 330.9 326.0 L 342.1 326.0 L 353.4 326.0 L 364.7 326.0 L 376.0 326.0 L 387.3 326.0 L 398.6 326.0 L 409.9 326.0 L 421.1 326.0 L 432.4 326.0 L 443.7 326.0 L 455.0 326.0" fill="none" stroke="#0e7490" stroke-width="2.4"/>
+    <path d="M 60.0 89.6 L 71.3 104.1 L 82.6 142.4 L 93.9 191.4 L 105.1 238.6 L 116.4 289.0 L 127.7 326.0 L 139.0 326.0 L 150.3 326.0 L 161.6 326.0 L 172.9 326.0 L 184.1 326.0 L 195.4 326.0 L 206.7 326.0 L 218.0 326.0 L 229.3 326.0 L 240.6 326.0 L 251.9 326.0 L 263.1 326.0 L 274.4 326.0 L 285.7 326.0 L 297.0 326.0 L 308.3 326.0 L 319.6 326.0 L 330.9 326.0 L 342.1 326.0 L 353.4 326.0 L 364.7 326.0 L 376.0 326.0 L 387.3 326.0 L 398.6 326.0 L 409.9 326.0 L 421.1 326.0 L 432.4 326.0 L 443.7 326.0 L 455.0 326.0" fill="none" stroke="#06b6d4" stroke-width="2" stroke-dasharray="5 3"/>
+    <path d="M 60.0 80.1 L 71.3 97.5 L 82.6 139.6 L 93.9 186.5 L 105.1 225.4 L 116.4 253.2 L 127.7 271.7 L 139.0 283.8 L 150.3 292.0 L 161.6 297.8 L 172.9 302.1 L 184.1 305.5 L 195.4 308.2 L 206.7 310.4 L 218.0 312.3 L 229.3 313.9 L 240.6 315.3 L 251.9 316.5 L 263.1 317.5 L 274.4 318.4 L 285.7 319.3 L 297.0 320.0 L 308.3 320.7 L 319.6 321.3 L 330.9 321.8 L 342.1 322.4 L 353.4 322.8 L 364.7 323.3 L 376.0 323.7 L 387.3 324.1 L 398.6 324.4 L 409.9 324.8 L 421.1 325.1 L 432.4 325.4 L 443.7 325.7 L 455.0 326.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="2 2"/>
+    <text x="60.0" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">0</text><text x="158.8" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">45</text><text x="257.5" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">90</text><text x="356.3" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">135</text><text x="455.0" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">180</text>
+    <text x="257.5" y="357" text-anchor="middle" font-size="10.5" fill="#334155">Radial Coordinate r (um)</text>
+    <text x="60" y="48" text-anchor="start" font-size="10" font-weight="bold" fill="#0e7490">Oxide Thickness x_ox (nm)</text>
+    <text x="455" y="48" text-anchor="end" font-size="10" font-weight="bold" fill="#b45309">Surface T (K)</text>
+
+    <rect x="535" y="56" width="385" height="270" fill="#f8fafc" stroke="#cbd5e1"/>
+    <line x1="535" y1="56.0" x2="920" y2="56.0" stroke="#e2e8f0" stroke-width="1"/>
+              <text x="529" y="59.0" text-anchor="end" font-size="9.5" fill="#7c3aed">0.25</text>
+              <text x="926" y="59.0" text-anchor="start" font-size="9.5" fill="#059669">412.5</text><line x1="535" y1="123.5" x2="920" y2="123.5" stroke="#e2e8f0" stroke-width="1"/>
+              <text x="529" y="126.5" text-anchor="end" font-size="9.5" fill="#7c3aed">0.19</text>
+              <text x="926" y="126.5" text-anchor="start" font-size="9.5" fill="#059669">309.4</text><line x1="535" y1="191.0" x2="920" y2="191.0" stroke="#e2e8f0" stroke-width="1"/>
+              <text x="529" y="194.0" text-anchor="end" font-size="9.5" fill="#7c3aed">0.13</text>
+              <text x="926" y="194.0" text-anchor="start" font-size="9.5" fill="#059669">206.3</text><line x1="535" y1="258.5" x2="920" y2="258.5" stroke="#e2e8f0" stroke-width="1"/>
+              <text x="529" y="261.5" text-anchor="end" font-size="9.5" fill="#7c3aed">0.06</text>
+              <text x="926" y="261.5" text-anchor="start" font-size="9.5" fill="#059669">103.1</text><line x1="535" y1="326.0" x2="920" y2="326.0" stroke="#e2e8f0" stroke-width="1"/>
+              <text x="529" y="329.0" text-anchor="end" font-size="9.5" fill="#7c3aed">0.00</text>
+              <text x="926" y="329.0" text-anchor="start" font-size="9.5" fill="#059669">0.0</text>
+    <path d="M 535.0 122.3 L 546.0 136.7 L 557.0 171.6 L 568.0 210.5 L 579.0 242.7 L 590.0 265.7 L 601.0 281.0 L 612.0 291.0 L 623.0 297.8 L 634.0 302.6 L 645.0 306.2 L 656.0 309.0 L 667.0 311.3 L 678.0 313.1 L 689.0 314.7 L 700.0 316.0 L 711.0 317.1 L 722.0 318.1 L 733.0 319.0 L 744.0 319.7 L 755.0 320.4 L 766.0 321.0 L 777.0 321.6 L 788.0 322.1 L 799.0 322.6 L 810.0 323.0 L 821.0 323.4 L 832.0 323.7 L 843.0 324.1 L 854.0 324.4 L 865.0 324.7 L 876.0 325.0 L 887.0 325.3 L 898.0 325.5 L 909.0 325.8 L 920.0 326.0" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+    <path d="M 535.0 84.9 L 546.0 100.4 L 557.0 141.3 L 568.0 192.8 L 579.0 238.3 L 590.0 282.9 L 601.0 326.0 L 612.0 326.0 L 623.0 326.0 L 634.0 326.0 L 645.0 326.0 L 656.0 326.0 L 667.0 326.0 L 678.0 326.0 L 689.0 326.0 L 700.0 326.0 L 711.0 326.0 L 722.0 326.0 L 733.0 326.0 L 744.0 326.0 L 755.0 326.0 L 766.0 326.0 L 777.0 326.0 L 788.0 326.0 L 799.0 326.0 L 810.0 326.0 L 821.0 326.0 L 832.0 326.0 L 843.0 326.0 L 854.0 326.0 L 865.0 326.0 L 876.0 326.0 L 887.0 326.0 L 898.0 326.0 L 909.0 326.0 L 920.0 326.0" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="535.0" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">0</text><text x="631.3" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">45</text><text x="727.5" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">90</text><text x="823.8" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">135</text><text x="920.0" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">180</text>
+    <text x="727.5" y="357" text-anchor="middle" font-size="10.5" fill="#334155">Radial Coordinate r (um)</text>
+    <text x="535" y="48" text-anchor="start" font-size="10" font-weight="bold" fill="#7c3aed">Thermoelastic Stress sigma_th (GPa)</text>
+    <text x="920" y="48" text-anchor="end" font-size="10" font-weight="bold" fill="#059669">Oxidation Rate (nm/s)</text>
+
+    <g transform="translate(60, 377)" font-size="10" fill="#1e293b">
+      <line x1="0" y1="-3" x2="18" y2="-3" stroke="#0e7490" stroke-width="2.4"/><text x="23" y="0">PDE Oxide</text>
+      <line x1="95" y1="-3" x2="113" y2="-3" stroke="#06b6d4" stroke-width="2" stroke-dasharray="5 3"/><text x="118" y="0">Kirchhoff-PINN Oxide</text>
+      <line x1="242" y1="-3" x2="260" y2="-3" stroke="#d97706" stroke-width="1.8" stroke-dasharray="2 2"/><text x="265" y="0">Peak T(r)</text>
+      <line x1="475" y1="-3" x2="493" y2="-3" stroke="#7c3aed" stroke-width="2.2"/><text x="498" y="0">Interfacial Stress (GPa)</text>
+      <line x1="638" y1="-3" x2="656" y2="-3" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/><text x="661" y="0">Coupled Rate (nm/s)</text>
+    </g>
+  </svg>

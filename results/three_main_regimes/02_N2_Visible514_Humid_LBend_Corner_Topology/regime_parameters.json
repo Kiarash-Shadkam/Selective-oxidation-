@@ -1,0 +1,100 @@
+{
+  "code": "N2",
+  "titleEn": "N2 Topology: 514nm Multi-Pass L-Bend Corner Thermal Accumulation & Stress Window",
+  "titleFa": "رژیم N2: اسکن دو‌عبوری L-شکل مرئی (۵۱۴nm) — کنترل تجمع حرارتی گوشه ۹۰ درجه",
+  "innovationsTags": [
+    "3D/2D Moving-Beam L-Bend (90° Corner)",
+    "Beer–Lambert 514nm + Photonic Boost",
+    "Parallel H2O Trace (0.02 atm)",
+    "Kirchhoff Θ PINN (~2–3% L2)",
+    "Mushy-Zone ΔH_f + σ_th Monitor"
+  ],
+  "simulationConfig": {
+    "id": "novel_n2_visible_lbend_scan",
+    "label": "N2 Visible 514nm L-Bend Multi-Pass",
+    "powerW": 4.1,
+    "spotRadiusUm": 32,
+    "wavelengthNm": 514,
+    "exposureS": 0.075,
+    "tSubK": 673.15,
+    "pO2Atm": 1,
+    "pH2OAtm": 0.02,
+    "orientation": "100",
+    "xNativeNm": 1.5,
+    "rMaxUm": 220,
+    "zMaxUm": 220,
+    "hConv": 25,
+    "enableMassoud": true,
+    "enablePhotonic": true,
+    "pulseMode": "cw",
+    "pulseDurationNs": 25,
+    "pulseRepKhz": 50,
+    "enableOxidePhononAbs": false,
+    "enableEnthalpyMelt": true
+  },
+  "scanConfig": {
+    "pathType": "l_bend",
+    "scanSpeedMmPerS": 0.85,
+    "originXUm": 0,
+    "originYUm": 0,
+    "pathLengthUm": 200,
+    "hatchPitchUm": 32,
+    "rasterLines": 4,
+    "passes": 2,
+    "customWaypoints": [
+      {
+        "xUm": -110,
+        "yUm": -50
+      },
+      {
+        "xUm": 20,
+        "yUm": -50
+      },
+      {
+        "xUm": 20,
+        "yUm": 60
+      },
+      {
+        "xUm": 120,
+        "yUm": 60
+      }
+    ]
+  },
+  "kinematics": {
+    "singlePassLengthUm": 200,
+    "totalPathLengthUm": 400,
+    "effectiveSpeedMmPerS": 0.85,
+    "effectiveDwellMs": 75.29411764705881,
+    "totalScanDurationS": 0.47058823529411764,
+    "pecletNumber": 0.001061051189262198,
+    "waypointsUm": [
+      {
+        "xUm": -100,
+        "yUm": 45
+      },
+      {
+        "xUm": 0,
+        "yUm": 45
+      },
+      {
+        "xUm": 0,
+        "yUm": -55.00000000000001
+      }
+    ]
+  },
+  "keyMetrics": {
+    "peakPdeTempK": 1626.67,
+    "peakPinnTempK": 1509.48,
+    "meltMarginK": 60.33,
+    "peakPdeOxideNm": 9.5327,
+    "peakPinnOxideNm": 6.6815,
+    "trackMeanOxideNm": 3.6409,
+    "trackUniformityPct": 90.55,
+    "trackWidthFwhmUm": 16.8,
+    "selectivityRatio": 80327.22,
+    "maxThermoelasticStressGpa": 0.2077,
+    "pinnFinalRelL2TempPct": 2.77,
+    "pinnPeakOxideErrPct": 29.91,
+    "thermalIncubationLagMs": 1.562
+  }
+}

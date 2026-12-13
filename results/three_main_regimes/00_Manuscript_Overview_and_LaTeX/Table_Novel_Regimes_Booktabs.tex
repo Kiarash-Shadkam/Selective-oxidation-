@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\caption{Novel integrated operating regimes designed beyond literature benchmarks using the full SiOx-PINN framework.}
+\label{tab:novel_regimes}
+\scriptsize
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Code & Laser & Scan Config & $T_{\max}$ (K) & Melt Margin (K) & PDE Peak (nm) & PINN Peak (nm) & PINN $L_2$ & Track Mean (Unif.) & FWHM ($\mu$m) & $\sigma_{\text{th}}$ (GPa) \\
+\midrule
+  N1 & 355 nm (line, 2$\times$) & 1169 & 518 & 7.63 & 7.76 & 3.11\% & 8.61 (99.6\%) & 27.0 & 0.19 \\
+  N2 & 514 nm (l_bend, 2$\times$) & 1627 & 60 & 9.53 & 6.68 & 2.77\% & 3.64 (90.5\%) & 16.8 & 0.21 \\
+  N3 & 10600 nm (line, 2$\times$) & 1633 & 54 & 2.88 & 1.56 & 4.61\% & 1.61 (98.6\%) & 37.4 & 0.13 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Quantitative ablation study on Regime N1 isolating each physics and adaptive-PINN innovation without empirical tuning.}
+\label{tab:novel_ablation}
+\scriptsize
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Stage & Model Configuration & PDE Peak (nm) & PINN Peak (nm) & PINN $L_2$ Err. & Track Mean (nm) & Uniformity \\
+\midrule
+  A0 & Baseline: Dry CW + Spot + Uniform PINN & 1.22 & 1.26 & 3.23\% & 1.22 & 100.0\% \\
+  A1 & + Duhamel-Jensen ns Pulse Integrator & 5.83 & 5.95 & 3.23\% & 5.83 & 100.0\% \\
+  A2 & + Cleanroom Parallel H2O Channel & 8.84 & 9.05 & 3.23\% & 8.85 & 100.0\% \\
+  A3 & + Adaptive Kirchhoff PINN (Causal+LRA+SA) & 8.84 & 9.05 & 3.11\% & 8.85 & 100.0\% \\
+  A4 & Full Unified N1 (+ 2-Pass Scan + Melt/Stress) & 7.63 & 7.76 & 3.11\% & 8.61 & 99.6\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

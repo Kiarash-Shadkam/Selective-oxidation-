@@ -1,0 +1,6 @@
+Stage,Configuration,Mode_Parameters,Peak_Temp_K,Melt_Margin_K,PDE_Peak_Oxide_nm,PINN_Peak_Oxide_nm,PINN_Temp_L2_Err_Pct,Scan_Mean_Oxide_nm,Track_Uniformity_Pct,Max_Stress_GPa
+A0,Baseline: Dry CW + Spot + Uniform PINN,"CW, p_H2O=0, Spot, Uniform PINN",1178.37,508.63,1.2238,1.2594,3.23,1.2247,100.00,0.1876
+A1,+ Duhamel-Jensen ns Pulse Integrator,"pulsed_ns (25ns, 80kHz), p_H2O=0",1178.37,508.63,5.8290,5.9468,3.23,5.8287,100.00,0.1876
+A2,+ Cleanroom Parallel H2O Channel,pulsed_ns + p_H2O=0.03 atm,1178.37,508.63,8.8414,9.0506,3.23,8.8472,100.00,0.1876
+A3,+ Adaptive Kirchhoff PINN (Causal+LRA+SA),Same Physics as A2 + Adaptive PINN,1178.37,508.63,8.8414,9.0506,3.11,8.8472,100.00,0.1876
+A4,Full Unified N1 (+ 2-Pass Scan + Melt/Stress),"All Innovations Active (Line Scan 4 mm/s, 2 passes)",1168.81,518.19,7.6273,7.7620,3.11,8.6072,99.57,0.1886

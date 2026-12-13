@@ -1,0 +1,97 @@
+{
+  "code": "N1",
+  "titleEn": "N1 Flagship: UV 355nm ns-Pulsed + Cleanroom H2O + Multi-Pass Line Scan on TOPCon",
+  "titleFa": "رژیم شاخص N1: اسکن دو‌عبوری پالسی UV (۳۵۵nm) در کلین‌روم مرطوب روی TOPCon",
+  "innovationsTags": [
+    "Duhamel–Jensen ns Pulse (25 ns / 80 kHz)",
+    "Cleanroom Parallel H2O (0.03 atm)",
+    "Ho–Plummer TOPCon + Photonic >3.15 eV",
+    "2-Pass Moving Line Scan (4.0 mm/s)",
+    "Kirchhoff Θ PINN (Causal + LRA + SA)",
+    "Mushy-Zone ΔH_f Guard + σ_th Stress"
+  ],
+  "simulationConfig": {
+    "id": "novel_n1_uv_cleanroom_scan",
+    "label": "N1 Flagship UV 355nm Cleanroom Multi-Pass",
+    "powerW": 3.15,
+    "spotRadiusUm": 24,
+    "wavelengthNm": 355,
+    "exposureS": 0.012,
+    "tSubK": 573.15,
+    "pO2Atm": 0.21,
+    "pH2OAtm": 0.03,
+    "orientation": "poly_topcon",
+    "xNativeNm": 1.2,
+    "rMaxUm": 180,
+    "zMaxUm": 140,
+    "hConv": 25,
+    "enableMassoud": true,
+    "enablePhotonic": true,
+    "pulseMode": "pulsed_ns",
+    "pulseDurationNs": 25,
+    "pulseRepKhz": 80,
+    "enableOxidePhononAbs": false,
+    "enableEnthalpyMelt": true
+  },
+  "scanConfig": {
+    "pathType": "line",
+    "scanSpeedMmPerS": 4,
+    "originXUm": 0,
+    "originYUm": 0,
+    "pathLengthUm": 220,
+    "hatchPitchUm": 28,
+    "rasterLines": 4,
+    "passes": 2,
+    "customWaypoints": [
+      {
+        "xUm": -110,
+        "yUm": -50
+      },
+      {
+        "xUm": 20,
+        "yUm": -50
+      },
+      {
+        "xUm": 20,
+        "yUm": 60
+      },
+      {
+        "xUm": 120,
+        "yUm": 60
+      }
+    ]
+  },
+  "kinematics": {
+    "singlePassLengthUm": 220,
+    "totalPathLengthUm": 440,
+    "effectiveSpeedMmPerS": 4,
+    "effectiveDwellMs": 12,
+    "totalScanDurationS": 0.11,
+    "pecletNumber": 0.003223158414793915,
+    "waypointsUm": [
+      {
+        "xUm": -110,
+        "yUm": 0
+      },
+      {
+        "xUm": 110,
+        "yUm": 0
+      }
+    ]
+  },
+  "keyMetrics": {
+    "peakPdeTempK": 1168.81,
+    "peakPinnTempK": 1158.04,
+    "meltMarginK": 518.19,
+    "peakPdeOxideNm": 7.6273,
+    "peakPinnOxideNm": 7.762,
+    "trackMeanOxideNm": 8.6072,
+    "trackUniformityPct": 99.57,
+    "trackWidthFwhmUm": 27,
+    "selectivityRatio": 64272.98,
+    "maxThermoelasticStressGpa": 0.1886,
+    "pinnFinalRelL2TempPct": 3.11,
+    "pinnPeakOxideErrPct": 1.77,
+    "thermalIncubationLagMs": 0.25
+  }
+}
