@@ -1,16 +1,19 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Crosshair, Pause, Play, RotateCcw } from 'lucide-react';
+import { Box, Crosshair, Pause, Play, RotateCcw } from 'lucide-react';
 import { SimulationConfig } from '../physics/siliconPhysics';
 import {
   LaserScanConfig,
   LaserScanSolution,
   ScanPoint2D,
 } from '../physics/laserScanSolver';
+import { OxideMechanicsGridResult } from '../physics/oxideMechanics';
+import { WaferThermalCavity3D } from './WaferThermalCavity3D';
 
 interface LaserScanWaferPanelProps {
   simCfg: SimulationConfig;
   scanCfg: LaserScanConfig;
   scanSolution: LaserScanSolution;
+  mechanics: OxideMechanicsGridResult;
   snapIdx: number;
   onSnapIdxChange: (idx: number) => void;
   isPlaying: boolean;
@@ -20,6 +23,7 @@ interface LaserScanWaferPanelProps {
 
 type WaferLayerMode = 'oxide' | 'temp';
 type ProfileAxisMode = 'along' | 'cross';
+type SurfaceViewDim = '3d' | '2d';
 
 function thermalColorRGB(norm: number): [number, number, number] {
   const t = Math.min(1, Math.max(0, norm));
@@ -74,6 +78,7 @@ export const LaserScanWaferPanel: React.FC<LaserScanWaferPanelProps> = ({
   simCfg,
   scanCfg,
   scanSolution,
+  mechanics,
   snapIdx,
   onSnapIdxChange,
   isPlaying,
@@ -82,6 +87,8 @@ export const LaserScanWaferPanel: React.FC<LaserScanWaferPanelProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [layerMode, setLayerMode] = useState<WaferLayerMode>('oxide');
+  const [viewDim, setViewDim] = useState<SurfaceViewDim>('3d');
+  const effectiveViewDim: SurfaceViewDim = scanCfg.pathType === 'custom' ? '2d' : viewDim;
   const [hoverProbe, setHoverProbe] = useState<{
     xUm: number;
     yUm: number;
@@ -107,6 +114,7 @@ export const LaserScanWaferPanel: React.FC<LaserScanWaferPanelProps> = ({
   }, [layerMode, simCfg.xNativeNm, simCfg.tSubK, scanSolution.peakOxideNm, scanSolution.peakTempK]);
 
   useEffect(() => {
+    if (effectiveViewDim !== '2d') return;
     const canvas = canvasRef.current;
     if (!canvas || !activeSnap) return;
     const ctx = canvas.getContext('2d');
@@ -247,7 +255,7 @@ export const LaserScanWaferPanel: React.FC<LaserScanWaferPanelProps> = ({
     ctx.font = '600 9.5px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('100 µm', W - 13 - barPx / 2, H - 14);
-  }, [activeSnap, layerMode, rangeMinMax, scanCfg.pathType, scanSolution, simCfg.spotRadiusUm]);
+  }, [activeSnap, effectiveViewDim, layerMode, rangeMinMax, scanCfg.pathType, scanSolution, simCfg.spotRadiusUm]);
 
   const sampleSurfaceAt = (xUm: number, yUm: number) => {
     if (!activeSnap) return { oxideNm: simCfg.xNativeNm, tempK: simCfg.tSubK };
@@ -311,127 +319,172 @@ export const LaserScanWaferPanel: React.FC<LaserScanWaferPanelProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md" role="group" aria-label="لایه نقشه ویفر">
-            <button
-              type="button"
-              onClick={() => setLayerMode('oxide')}
-              className={`px-2 py-1 text-[11px] font-medium rounded transition-colors whitespace-nowrap ${
-                layerMode === 'oxide' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              ضخامت اکسید
-            </button>
-            <button
-              type="button"
-              onClick={() => setLayerMode('temp')}
-              className={`px-2 py-1 text-[11px] font-medium rounded transition-colors whitespace-nowrap ${
-                layerMode === 'temp' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              دمای سطحی
-            </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md" role="group" aria-label="بعد نمایش ویفر">
+              <button
+                type="button"
+                data-testid="wafer-view-3d-btn"
+                onClick={() => setViewDim('3d')}
+                className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded transition-colors whitespace-nowrap ${
+                  effectiveViewDim === '3d' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Box className="w-3 h-3" />
+                حفره حرارتی 3D
+              </button>
+              <button
+                type="button"
+                data-testid="wafer-view-2d-btn"
+                onClick={() => setViewDim('2d')}
+                className={`px-2 py-1 text-[11px] font-medium rounded transition-colors whitespace-nowrap ${
+                  effectiveViewDim === '2d' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                نقشه 2D (x,y)
+              </button>
+            </div>
+
+            {effectiveViewDim === '2d' && (
+              <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md" role="group" aria-label="لایه نقشه ویفر">
+                <button
+                  type="button"
+                  onClick={() => setLayerMode('oxide')}
+                  className={`px-2 py-1 text-[11px] font-medium rounded transition-colors whitespace-nowrap ${
+                    layerMode === 'oxide' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  ضخامت اکسید
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLayerMode('temp')}
+                  className={`px-2 py-1 text-[11px] font-medium rounded transition-colors whitespace-nowrap ${
+                    layerMode === 'temp' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  دمای سطحی
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="relative border border-slate-200 rounded overflow-hidden bg-slate-950" dir="ltr">
-          <canvas
-            ref={canvasRef}
-            width={420}
-            height={290}
-            data-testid="laser-scan-wafer-canvas"
-            onMouseMove={handleCanvasMouseMove}
-            onMouseLeave={() => setHoverProbe(null)}
-            onClick={handleCanvasClick}
-            className={`w-full h-[275px] block ${
-              scanCfg.pathType === 'custom' ? 'cursor-cell' : 'cursor-crosshair'
-            }`}
+        {effectiveViewDim === '3d' ? (
+          <WaferThermalCavity3D
+            simCfg={simCfg}
+            scanCfg={scanCfg}
+            scanSolution={scanSolution}
+            mechanics={mechanics}
+            snapIdx={clampedIdx}
+            onSnapIdxChange={onSnapIdxChange}
+            isPlaying={isPlaying}
+            onTogglePlay={onTogglePlay}
           />
+        ) : (
+          <div className="relative border border-slate-200 rounded overflow-hidden bg-slate-950" dir="ltr">
+            <canvas
+              ref={canvasRef}
+              width={420}
+              height={290}
+              data-testid="laser-scan-wafer-canvas"
+              onMouseMove={handleCanvasMouseMove}
+              onMouseLeave={() => setHoverProbe(null)}
+              onClick={handleCanvasClick}
+              className={`w-full h-[275px] block ${
+                scanCfg.pathType === 'custom' ? 'cursor-cell' : 'cursor-crosshair'
+              }`}
+            />
 
-          {activeSnap && (
-            <div className="flex items-center justify-between px-2.5 py-1 bg-slate-950/95 text-[10.5px] font-mono tabular-nums text-slate-300 border-t border-slate-800">
-              <span>±{scanSolution.domainHalfUm} µm</span>
-              <span>
-                Beam: ({activeSnap.beamXUm.toFixed(0)}, {activeSnap.beamYUm.toFixed(0)}) µm · t={(activeSnap.tS * 1e3).toFixed(1)} ms
-              </span>
-            </div>
-          )}
-
-          {hoverProbe && (
-            <div className="absolute top-2 left-2 bg-slate-950/90 text-slate-100 border border-slate-700 rounded px-2.5 py-1 text-[10.5px] font-mono tabular-nums pointer-events-none">
-              <div>(x, y) = ({hoverProbe.xUm.toFixed(0)}, {hoverProbe.yUm.toFixed(0)}) µm</div>
-              <div className="text-cyan-300">
-                x_ox = {hoverProbe.oxideNm.toFixed(2)} nm · T = {hoverProbe.tempK.toFixed(0)} K
+            {activeSnap && (
+              <div className="flex items-center justify-between px-2.5 py-1 bg-slate-950/95 text-[10.5px] font-mono tabular-nums text-slate-300 border-t border-slate-800">
+                <span>±{scanSolution.domainHalfUm} µm</span>
+                <span>
+                  Beam: ({activeSnap.beamXUm.toFixed(0)}, {activeSnap.beamYUm.toFixed(0)}) µm · t={(activeSnap.tS * 1e3).toFixed(1)} ms
+                </span>
               </div>
-            </div>
-          )}
+            )}
 
-          {scanCfg.pathType === 'custom' && (
-            <div className="absolute top-2 right-2 inline-flex items-center gap-1 bg-cyan-950/90 text-cyan-200 border border-cyan-700/70 rounded px-2 py-0.5 text-[10px]">
-              <Crosshair className="w-3 h-3" />
-              Click to add waypoint
-            </div>
-          )}
-        </div>
+            {hoverProbe && (
+              <div className="absolute top-2 left-2 bg-slate-950/90 text-slate-100 border border-slate-700 rounded px-2.5 py-1 text-[10.5px] font-mono tabular-nums pointer-events-none">
+                <div>(x, y) = ({hoverProbe.xUm.toFixed(0)}, {hoverProbe.yUm.toFixed(0)}) µm</div>
+                <div className="text-cyan-300">
+                  x_ox = {hoverProbe.oxideNm.toFixed(2)} nm · T = {hoverProbe.tempK.toFixed(0)} K
+                </div>
+              </div>
+            )}
+
+            {scanCfg.pathType === 'custom' && (
+              <div className="absolute top-2 right-2 inline-flex items-center gap-1 bg-cyan-950/90 text-cyan-200 border border-cyan-700/70 rounded px-2 py-0.5 text-[10px]">
+                <Crosshair className="w-3 h-3" />
+                Click to add waypoint
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="space-y-2 mt-2.5">
-        <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1.5" dir="ltr">
-          <button
-            type="button"
-            data-testid="scan-play-toggle"
-            onClick={() => {
-              if (clampedIdx >= scanSolution.snapshots.length - 1) onSnapIdxChange(0);
-              onTogglePlay();
-            }}
-            className="p-1.5 rounded bg-slate-900 hover:bg-slate-800 text-white shrink-0"
-            aria-label={isPlaying ? 'Pause scan' : 'Play scan'}
-          >
-            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => onSnapIdxChange(scanSolution.snapshots.length - 1)}
-            className="p-1.5 rounded bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 shrink-0"
-            aria-label="Jump to end of scan"
-          >
-            <RotateCcw className="w-3 h-3" />
-          </button>
-          <input
-            type="range"
-            aria-label="Scan snapshot timeline"
-            min={0}
-            max={Math.max(0, scanSolution.snapshots.length - 1)}
-            value={clampedIdx}
-            onChange={(e) => onSnapIdxChange(Number(e.target.value))}
-            className="flex-1"
-          />
-          <span className="text-[10.5px] font-mono tabular-nums text-slate-600 shrink-0">
-            {clampedIdx + 1}/{scanSolution.snapshots.length}
-          </span>
-        </div>
+        {effectiveViewDim === '2d' && (
+          <>
+            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1.5" dir="ltr">
+              <button
+                type="button"
+                data-testid="scan-play-toggle"
+                onClick={() => {
+                  if (clampedIdx >= scanSolution.snapshots.length - 1) onSnapIdxChange(0);
+                  onTogglePlay();
+                }}
+                className="p-1.5 rounded bg-slate-900 hover:bg-slate-800 text-white shrink-0"
+                aria-label={isPlaying ? 'Pause scan' : 'Play scan'}
+              >
+                {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => onSnapIdxChange(scanSolution.snapshots.length - 1)}
+                className="p-1.5 rounded bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 shrink-0"
+                aria-label="Jump to end of scan"
+              >
+                <RotateCcw className="w-3 h-3" />
+              </button>
+              <input
+                type="range"
+                aria-label="Scan snapshot timeline"
+                min={0}
+                max={Math.max(0, scanSolution.snapshots.length - 1)}
+                value={clampedIdx}
+                onChange={(e) => onSnapIdxChange(Number(e.target.value))}
+                className="flex-1"
+              />
+              <span className="text-[10.5px] font-mono tabular-nums text-slate-600 shrink-0">
+                {clampedIdx + 1}/{scanSolution.snapshots.length}
+              </span>
+            </div>
 
-        {/* Color Scale Legend */}
-        <div className="flex items-center justify-between gap-2 text-xs font-mono tabular-nums text-slate-600" dir="ltr">
-          <span>
-            {layerMode === 'oxide'
-              ? `${rangeMinMax.minV.toFixed(2)} nm`
-              : `${rangeMinMax.minV.toFixed(0)} K`}
-          </span>
-          <div
-            className="flex-1 h-2 rounded-sm border border-slate-200"
-            style={{
-              background:
-                layerMode === 'oxide'
-                  ? 'linear-gradient(to right, #0f172a, #134e5e, #0891b2, #34d399, #cffafe)'
-                  : 'linear-gradient(to right, #0f172a, #1e40af, #b91c1c, #f59e0b, #fef9c3)',
-            }}
-          />
-          <span>
-            {layerMode === 'oxide'
-              ? `${rangeMinMax.maxV.toFixed(2)} nm`
-              : `${rangeMinMax.maxV.toFixed(0)} K`}
-          </span>
-        </div>
+            {/* Color Scale Legend */}
+            <div className="flex items-center justify-between gap-2 text-xs font-mono tabular-nums text-slate-600" dir="ltr">
+              <span>
+                {layerMode === 'oxide'
+                  ? `${rangeMinMax.minV.toFixed(2)} nm`
+                  : `${rangeMinMax.minV.toFixed(0)} K`}
+              </span>
+              <div
+                className="flex-1 h-2 rounded-sm border border-slate-200"
+                style={{
+                  background:
+                    layerMode === 'oxide'
+                      ? 'linear-gradient(to right, #0f172a, #134e5e, #0891b2, #34d399, #cffafe)'
+                      : 'linear-gradient(to right, #0f172a, #1e40af, #b91c1c, #f59e0b, #fef9c3)',
+                }}
+              />
+              <span>
+                {layerMode === 'oxide'
+                  ? `${rangeMinMax.maxV.toFixed(2)} nm`
+                  : `${rangeMinMax.maxV.toFixed(0)} K`}
+              </span>
+            </div>
+          </>
+        )}
 
         {/* Concise 4-Chip Scan Kinematics Strip */}
         <div

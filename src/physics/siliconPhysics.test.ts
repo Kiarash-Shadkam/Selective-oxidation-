@@ -48,6 +48,11 @@ import {
   buildNovelRegimesBooktabsLatex,
   buildNovelSummaryCsv,
 } from '../utils/novelRegimeZipExporter';
+import {
+  analyzeOxideMechanics2D,
+  analyzeRadialOxideMechanics,
+  evaluateElasticPlasticPoint,
+} from './oxideMechanics';
 
 test('NIST Shomate Cp(T) matches archival crystalline silicon values', () => {
   const cp300 = cpSilicon(300);
@@ -725,4 +730,59 @@ test('Novel manuscript regimes (N1, N2, N3), 5-stage ablation, topology & LaTeX/
   assert.ok(booktabs.includes('\\label{tab:novel_regimes}') && booktabs.includes('\\label{tab:novel_ablation}'));
   assert.ok(draftTex.includes('\\section{رژیم شاخص'));
   assert.ok(abSvg.startsWith('<svg'));
+});
+
+test('Elastic-plastic oxide mechanics captures surface temperature gradient shear, J2 yielding, and out-of-plane deflection', () => {
+  // Zero gradient, mild temperature -> pure elastic, zero interfacial shear
+  const mild = evaluateElasticPlasticPoint({
+    TK: 750,
+    tSubK: 673.15,
+    gradMagKPerUm: 0,
+    oxideNm: 5,
+    orientation: '100',
+  });
+  assert.equal(mild.shearGpa, 0);
+  assert.equal(mild.isYielded, false);
+  assert.equal(mild.plasticStrain, 0);
+  assert.ok(mild.vonMisesGpa > 0 && mild.vonMisesGpa < mild.yieldGpa);
+
+  // High temperature above Tg (~1230K) + steep surface gradient -> J2 return-mapping plastic yield
+  const extreme = evaluateElasticPlasticPoint({
+    TK: 1580,
+    tSubK: 300,
+    gradMagKPerUm: 35,
+    oxideNm: 25,
+    orientation: '100',
+  });
+  assert.ok(extreme.shearGpa > 0.03, `Expected noticeable gradient shear stress, got ${extreme.shearGpa}`);
+  assert.equal(extreme.isYielded, true);
+  assert.ok(extreme.plasticStrain > 0);
+  assert.ok(extreme.vonMisesGpa < extreme.trialGpa, 'Return mapping must cap Von Mises below elastic trial');
+
+  // Full 2D grid + 1D radial mechanics on active moving-laser scan
+  const cfg = LITERATURE_PRESETS[0].config;
+  const scan = solveMovingLaserScan3D(cfg, { ...DEFAULT_SCAN_CONFIG, pathType: 'line', scanSpeedMmPerS: 0.8 });
+  const mech2D = analyzeOxideMechanics2D({
+    xUm: scan.xUm,
+    yUm: scan.yUm,
+    surfaceTempK: scan.finalSurfaceTempK,
+    oxideNm: scan.finalOxideNm,
+    simCfg: cfg,
+  });
+  assert.equal(mech2D.gradMagKPerUm.length, scan.nx * scan.ny);
+  assert.equal(mech2D.centerSlice.xUm.length, scan.nx);
+  assert.ok(mech2D.maxGradKPerUm > 0.5, `Expected non-trivial surface gradient, got ${mech2D.maxGradKPerUm}`);
+  assert.ok(mech2D.maxDeflectionNm > 0, `Expected positive Stoney warpage, got ${mech2D.maxDeflectionNm}`);
+  assert.ok(mech2D.fractureSafetyFactor > 0);
+  assert.ok(mech2D.constitutiveCurve.length > 10);
+
+  const pde = solveReferencePDE(cfg, 24, 16, 12);
+  const radMech = analyzeRadialOxideMechanics({
+    rUm: pde.rUm,
+    surfaceTempK: pde.surfaceTempFinalK,
+    oxideNm: pde.oxideThicknessFinalNm,
+    simCfg: cfg,
+  });
+  assert.equal(radMech.rUm.length, pde.rUm.length);
+  assert.ok(radMech.maxGradKPerUm > 0 && radMech.maxVonMisesGpa > 0);
 });

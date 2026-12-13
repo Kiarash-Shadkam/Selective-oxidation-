@@ -351,11 +351,19 @@ export function buildNovelSummaryCsv(suite: NovelSuiteBundle): string {
     'Max_Thermoelastic_Stress_GPa',
     'Incubation_Lag_ms',
     'Peclet_Number',
+    'Max_Surface_Grad_K_per_um',
+    'Max_Von_Mises_GPa',
+    'Max_Plastic_Strain_Pct',
+    'Plastic_Yield_Area_Pct',
+    'Max_Warpage_nm',
+    'Fracture_Safety_Factor',
+    'Mechanics_Regime',
   ].join(',');
 
   const lines = suite.results.map((r) => {
     const c = r.definition.simConfig;
     const s = r.definition.scanConfig;
+    const m = r.mechanics2D;
     return [
       csvEscape(r.definition.shortCode),
       csvEscape(r.definition.titleEn),
@@ -381,6 +389,13 @@ export function buildNovelSummaryCsv(suite: NovelSuiteBundle): string {
       csvEscape(r.maxStressGpa.toFixed(4)),
       csvEscape((r.delayAnalysis.tOnsetS * 1e3).toFixed(3)),
       csvEscape(r.scanSolution.kinematics.pecletNumber.toFixed(4)),
+      csvEscape(m.maxGradKPerUm.toFixed(3)),
+      csvEscape(m.maxVonMisesGpa.toFixed(4)),
+      csvEscape(m.maxPlasticStrainPct.toFixed(4)),
+      csvEscape(m.plasticYieldAreaPct.toFixed(2)),
+      csvEscape(m.maxDeflectionNm.toFixed(3)),
+      csvEscape(m.fractureSafetyFactor.toFixed(3)),
+      csvEscape(m.regimeClassification),
     ].join(',');
   });
   return [header, ...lines].join('\n');
@@ -691,6 +706,16 @@ export function buildNovelSuiteTextFiles(suite: NovelSuiteBundle): Record<string
           pinnFinalRelL2TempPct: Number(res.finalL2TempPct.toFixed(2)),
           pinnPeakOxideErrPct: Number(res.finalPinnOxideErrPct.toFixed(2)),
           thermalIncubationLagMs: Number((res.delayAnalysis.tOnsetS * 1e3).toFixed(3)),
+          elasticPlasticMechanics: {
+            maxGradKPerUm: Number(res.mechanics2D.maxGradKPerUm.toFixed(3)),
+            maxTrialStressGpa: Number(res.mechanics2D.maxTrialStressGpa.toFixed(4)),
+            maxVonMisesGpa: Number(res.mechanics2D.maxVonMisesGpa.toFixed(4)),
+            maxPlasticStrainPct: Number(res.mechanics2D.maxPlasticStrainPct.toFixed(4)),
+            plasticYieldAreaPct: Number(res.mechanics2D.plasticYieldAreaPct.toFixed(2)),
+            maxWarpageDeflectionNm: Number(res.mechanics2D.maxDeflectionNm.toFixed(3)),
+            fractureSafetyFactor: Number(res.mechanics2D.fractureSafetyFactor.toFixed(3)),
+            regimeClassification: res.mechanics2D.regimeClassification,
+          },
         },
       },
       null,
@@ -792,6 +817,22 @@ export function buildNovelSuiteTextFiles(suite: NovelSuiteBundle): Record<string
     );
     files[`${dir}/07_PINN_Training_Convergence.csv`] = [convHeader, ...convRows].join('\n');
 
+    const mechHeader = 'x_um,T_surf_K,Surface_Grad_K_per_um,Trial_Elastic_GPa,Von_Mises_GPa,Yield_Strength_GPa,Plastic_Strain_Pct,Deflection_nm';
+    const mechSlice = res.mechanics2D.centerSlice;
+    const mechRows = mechSlice.xUm.map((x, idx) =>
+      [
+        x.toFixed(2),
+        mechSlice.tempK[idx].toFixed(2),
+        mechSlice.gradKPerUm[idx].toFixed(4),
+        mechSlice.trialStressGpa[idx].toFixed(4),
+        mechSlice.vonMisesGpa[idx].toFixed(4),
+        mechSlice.yieldStrengthGpa[idx].toFixed(4),
+        mechSlice.plasticStrainPct[idx].toFixed(5),
+        mechSlice.deflectionNm[idx].toFixed(4),
+      ].join(',')
+    );
+    files[`${dir}/08_Elastic_Plastic_Mechanics_and_Gradient.csv`] = [mechHeader, ...mechRows].join('\n');
+
     files[`${dir}/Fig1_Radial_Oxide_Temp_Stress_PDE_vs_PINN.svg`] = buildNovelRadialAndStressSvg(res);
     files[`${dir}/Fig4_Scan_Along_Cross_Profile_and_Convergence.svg`] = buildNovelScanAndConvergenceSvg(res);
   }
@@ -805,12 +846,12 @@ export function buildNovelSuiteTextFiles(suite: NovelSuiteBundle): Record<string
     'This categorized archive provides original, non-literature-duplicate operating regimes designed specifically to demonstrate all implemented physical and PINN innovations in your research manuscript:',
     '',
     '- `00_Manuscript_Overview_and_LaTeX/` — Summary CSV, LaTeX booktabs tables (`Table_Novel_Regimes_Booktabs.tex`), XeLaTeX Case-Study draft (`Novel_Case_Study_Section_Draft.tex`), and formatted RTL Word report (`Novel_Case_Study_Report.docx`).',
-    '- `01_N1_Flagship_UV355_Pulsed_Cleanroom_MultiPass/` — Flagship unified regime combining UV 355nm photoemission, Ho-Plummer poly-Si, Duhamel-Jensen 25ns pulse integrator, cleanroom H2O (`0.03 atm`), 2-pass 4 mm/s moving scan, enthalpy melt buffer, thermoelastic stress, and Kirchhoff-PINN.',
+    '- `01_N1_Flagship_UV355_Pulsed_Cleanroom_MultiPass/` — Flagship unified regime combining UV 355nm photoemission, Ho-Plummer poly-Si, Duhamel-Jensen 25ns pulse integrator, cleanroom H2O (`0.03 atm`), 2-pass 4 mm/s moving scan, enthalpy melt buffer, elastic-plastic thermo-mechanics, and Kirchhoff-PINN.',
     '- `02_N2_Visible514_Humid_LBend_Corner_Topology/` — Multi-pass 90-degree L-bend corner heat accumulation and lateral oxide flattening study at 514nm.',
     '- `03_N3_CO2_10600nm_Phonon_Homotopy_Scan/` — Preheated 10.6um CO2 scan with Si-O-Si 1070 cm^-1 phonon feedback, Drude R(T), and energy-conserving PINN homotopy (pure PDE from epoch 53+).',
     '- `04_Ablation_Innovation_Contribution_Study/` — 5-stage controlled ablation isolating every physical and PINN innovation.',
     '',
-    'Each regime folder exports 31x31 surface topology grids (`03_Surface_Topology_3D_Grid_Oxide_nm.csv`, `04_Surface_Topology_3D_Grid_Temp_K.csv`), 2D `(x,z)` subsurface slices (`05_CrossSection_2D_XZ_Temp_K.csv`), radial stress & PDE/PINN profiles, transient kinetics, convergence logs, and vector SVG publication figures.',
+    'Each regime folder exports 31x31 surface topology grids (`03_Surface_Topology_3D_Grid_Oxide_nm.csv`, `04_Surface_Topology_3D_Grid_Temp_K.csv`), 2D `(x,z)` subsurface slices (`05_CrossSection_2D_XZ_Temp_K.csv`), radial & elastic-plastic gradient mechanics (`08_Elastic_Plastic_Mechanics_and_Gradient.csv`), transient kinetics, convergence logs, and vector SVG publication figures.',
     '',
     `Generated at: ${new Date().toISOString()}`,
   ].join('\n');

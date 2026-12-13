@@ -17,6 +17,12 @@ import {
   solveMovingLaserScan3D,
 } from './laserScanSolver';
 import { OxidationDelayAnalysis, analyzeOxidationDelay } from './oxidationDelay';
+import {
+  OxideMechanicsGridResult,
+  RadialMechanicsProfile,
+  analyzeOxideMechanics2D,
+  analyzeRadialOxideMechanics,
+} from './oxideMechanics';
 
 export interface NovelRegimeDefinition {
   id: 'novel_n1_uv_cleanroom_scan' | 'novel_n2_visible_lbend_scan' | 'novel_n3_co2_phonon_homotopy_scan';
@@ -53,6 +59,8 @@ export interface NovelRegimeResult {
   maxStressGpa: number;
   finalL2TempPct: number;
   finalPinnOxideErrPct: number;
+  mechanics2D: OxideMechanicsGridResult;
+  radialMechanics: RadialMechanicsProfile;
 }
 
 export interface NovelAblationRow {
@@ -304,6 +312,21 @@ export function runSingleNovelRegime(def: NovelRegimeDefinition): NovelRegimeRes
   const finalPinnOxideErrPct =
     (Math.abs(peakPinnOxideNm - peakPdeOxideNm) / Math.max(0.25, peakPdeOxideNm)) * 100;
 
+  const mechanics2D = analyzeOxideMechanics2D({
+    xUm: scanSolution.xUm,
+    yUm: scanSolution.yUm,
+    surfaceTempK: scanSolution.finalSurfaceTempK,
+    oxideNm: scanSolution.finalOxideNm,
+    simCfg: cfg,
+  });
+
+  const radialMechanics = analyzeRadialOxideMechanics({
+    rUm: pdeSolution.rUm,
+    surfaceTempK: pdeSolution.surfaceTempFinalK,
+    oxideNm: pdeSolution.oxideThicknessFinalNm,
+    simCfg: cfg,
+  });
+
   return {
     definition: def,
     pdeSolution,
@@ -325,6 +348,8 @@ export function runSingleNovelRegime(def: NovelRegimeDefinition): NovelRegimeRes
     maxStressGpa,
     finalL2TempPct,
     finalPinnOxideErrPct,
+    mechanics2D,
+    radialMechanics,
   };
 }
 

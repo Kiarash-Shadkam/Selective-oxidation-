@@ -20,6 +20,8 @@ import { HeatmapLayerMode, ThermalHeatmapCanvas } from './components/ThermalHeat
 import { LossConvergenceChart, OxideProfileChart } from './components/ScientificLineCharts';
 import { TransientTimeChart } from './components/TransientTimeChart';
 import { LaserScanWaferPanel, ScanTrackProfileChart } from './components/LaserScanWaferPanel';
+import { OxideMechanicsPanel } from './components/OxideMechanicsPanel';
+import { analyzeOxideMechanics2D } from './physics/oxideMechanics';
 import {
   DEFAULT_SCAN_CONFIG,
   LaserScanConfig,
@@ -34,7 +36,7 @@ import { PytorchCodeView } from './components/PytorchCodeView';
 import { AlertTriangle, CheckCircle2, ChevronDown, Play, RotateCcw, ShieldAlert, Square } from 'lucide-react';
 
 type ActiveTab = 'simulator' | 'literature' | 'benchmarks' | 'code';
-type AnalysisTab = 'spatial' | 'transient' | 'pinn';
+type AnalysisTab = 'spatial' | 'mechanics' | 'transient' | 'pinn';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('simulator');
@@ -310,6 +312,23 @@ export default function App() {
   const pinnPeakTempK = Math.max(...pinnSurfaceTemp);
   const pinnPeakOxNm = pinnOxideNm[0] ?? safeSolverInput.cfg.xNativeNm;
 
+  const activeScanSnap =
+    scanSolution.snapshots[
+      Math.min(Math.max(0, scanSnapIdx), Math.max(0, scanSolution.snapshots.length - 1))
+    ];
+
+  const oxideMechanics = useMemo(
+    () =>
+      analyzeOxideMechanics2D({
+        xUm: scanSolution.xUm,
+        yUm: scanSolution.yUm,
+        surfaceTempK: activeScanSnap ? activeScanSnap.surfaceTempK : scanSolution.finalSurfaceTempK,
+        oxideNm: activeScanSnap ? activeScanSnap.oxideNm : scanSolution.finalOxideNm,
+        simCfg: safeSolverInput.cfg,
+      }),
+    [scanSolution, activeScanSnap, safeSolverInput.cfg]
+  );
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Strict 3-Zone Top Bar Contract */}
@@ -326,7 +345,7 @@ export default function App() {
           SiOx-PINN
         </a>
 
-        <nav className="flex items-center gap-2 sm:gap-6 overflow-x-auto no-scrollbar min-w-0" aria-label="ناوبری اصلی">
+        <nav className="flex items-center gap-2.5 sm:gap-6 overflow-x-auto no-scrollbar min-w-0" aria-label="ناوبری اصلی">
           <button
             type="button"
             onClick={() => setActiveTab('simulator')}
@@ -336,7 +355,7 @@ export default function App() {
                 : 'border-transparent text-slate-600 hover:text-slate-900'
             }`}
           >
-            شبیه‌ساز<span className="hidden sm:inline"> PINN</span>
+            شبیه‌ساز<span className="hidden md:inline"> PINN</span>
           </button>
           <button
             type="button"
@@ -347,7 +366,7 @@ export default function App() {
                 : 'border-transparent text-slate-600 hover:text-slate-900'
             }`}
           >
-            <span className="hidden sm:inline">مرور </span>مقالات
+            <span className="hidden md:inline">مرور </span>مقالات
           </button>
           <button
             type="button"
@@ -358,7 +377,7 @@ export default function App() {
                 : 'border-transparent text-slate-600 hover:text-slate-900'
             }`}
           >
-            اعتبارسنجی<span className="hidden sm:inline"> سیلیکون</span>
+            اعتبارسنجی<span className="hidden md:inline"> سیلیکون</span>
           </button>
           <button
             type="button"
@@ -369,7 +388,7 @@ export default function App() {
                 : 'border-transparent text-slate-600 hover:text-slate-900'
             }`}
           >
-            کد<span className="hidden sm:inline"> PyTorch</span>
+            کد<span className="hidden md:inline"> PyTorch</span>
           </button>
         </nav>
 
@@ -1350,6 +1369,7 @@ export default function App() {
                   simCfg={safeSolverInput.cfg}
                   scanCfg={scanConfig}
                   scanSolution={scanSolution}
+                  mechanics={oxideMechanics}
                   snapIdx={scanSnapIdx}
                   onSnapIdxChange={(idx) => {
                     setIsPlayingScan(false);
@@ -1383,6 +1403,20 @@ export default function App() {
                       }`}
                     >
                       پروفیل ضخامت و مقایسه مقاله
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={analysisTab === 'mechanics'}
+                      data-testid="analysis-tab-mechanics"
+                      onClick={() => setAnalysisTab('mechanics')}
+                      className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                        analysisTab === 'mechanics'
+                          ? 'bg-slate-900 text-white'
+                          : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      تنش مکانیکی و الاستیک-پلاستیک
                     </button>
                     <button
                       type="button"
@@ -1432,6 +1466,13 @@ export default function App() {
                       scanSolution={scanSolution}
                     />
                   </div>
+                )}
+
+                {analysisTab === 'mechanics' && (
+                  <OxideMechanicsPanel
+                    simCfg={safeSolverInput.cfg}
+                    mechanics={oxideMechanics}
+                  />
                 )}
 
                 {analysisTab === 'transient' && (

@@ -95,6 +95,16 @@
     "maxThermoelasticStressGpa": 0.2077,
     "pinnFinalRelL2TempPct": 2.77,
     "pinnPeakOxideErrPct": 29.91,
-    "thermalIncubationLagMs": 1.562
+    "thermalIncubationLagMs": 1.562,
+    "elasticPlasticMechanics": {
+      "maxGradKPerUm": 20.02,
+      "maxTrialStressGpa": 0.1625,
+      "maxVonMisesGpa": 0.1625,
+      "maxPlasticStrainPct": 0,
+      "plasticYieldAreaPct": 0,
+      "maxWarpageDeflectionNm": 3.917,
+      "fractureSafetyFactor": 11.385,
+      "regimeClassification": "pure_elastic"
+    }
   }
 }
